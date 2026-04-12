@@ -1,6 +1,15 @@
 package com.project.code.Model;
 
+import com.fasterxml.jackson.annotation.JsonIdentityInfo;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.ObjectIdGenerators;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotNull;
 
+@Entity
+@Table(name="customer")
+@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "id")
 public class Customer {
 
 // 1. Add 'id' field: 
@@ -8,23 +17,40 @@ public class Customer {
 //    - It should be auto-incremented.
 //    - Use @Id to mark it as the primary key and @GeneratedValue(strategy = GenerationType.IDENTITY) to auto-increment it.
 
-// 2. Add 'name' field:
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+
+    // 2. Add 'name' field:
 //    - Type: private String
 //    - This field cannot be empty, use the @NotNull annotation to enforce this rule.
 
     // Example: @NotNull(message = "Name cannot be null")
 
-// 3. Add 'email' field:
+    @NotNull(message = "Name cannot be null")
+    private String name;
+
+
+    // 3. Add 'email' field:
 //    - Type: private String
 //    - This field cannot be empty, use the @NotNull annotation to enforce this rule.
 
     // Example: @NotNull(message = "Email cannot be null")
 
-// 4. Add 'phone' field:
+    @Email
+    @NotNull(message = "Email cannot be null")
+    private String email;
+
+    // 4. Add 'phone' field:
 //    - Type: private String
 //    - This field cannot be empty, use the @NotNull annotation to enforce this rule.
 
     // Example: @NotNull(message = "Phone cannot be null")
+
+
+    @NotNull(message = "Phone cannot be null")
+    private String phone;
 
 // 5. Add one-to-many relationship with orders:
 //    - A customer can have multiple orders.
@@ -35,7 +61,44 @@ public class Customer {
     // Example: @OneToMany(mappedBy = "customer", fetch = FetchType.EAGER)
     // Example: @JsonManagedReference
 
-// 6. Getters and Setters:
+    @OneToMany(mappedBy = "customer", fetch = FetchType.EAGER)
+    @JsonManagedReference
+    private List<order> orders;
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getName(){
+        return this.name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setId(Long id){
+        this.id = id;
+    }
+
+    public void setName(String name){
+        this.name = name;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+
+    // 6. Getters and Setters:
 //    - For each field ('id', 'name', 'email', 'phone'), add getter and setter methods.
 //    - Example: public Long getId(), public void setId(Long id)
 //    - Example: public String getName(), public void setName(String name)
