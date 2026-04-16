@@ -18,8 +18,8 @@ public class OrderDetails {
 
 
     @ManyToOne
-    @JoinColumn(name="customer_id")
-    @JsonBackReference
+    @JoinColumn(name = "customer_id")
+    @JsonBackReference("order-items")
     private Customer customer;
 
     @ManyToOne
@@ -28,37 +28,69 @@ public class OrderDetails {
     private Store store;
 
 
-    private Double totalPrice;
-
-    private LocalDateTime date;
-
-
     @OneToMany(mappedBy = "orderDetails", fetch = FetchType.EAGER)
     @JsonManagedReference("order-items")
     private List<OrderItem> orderItems;
 
 
-    public OrderDetails(){
+    public OrderDetails() {
 
     }
 
-    public OrderDetails(Customer customer, Store store, Double totalPrice, LocalDateTime date){
-        this.customer= customer;
+    public OrderDetails(Customer customer, Store store, Double totalPrice, LocalDateTime date) {
+        this.customer = customer;
         this.store = store;
         this.totalPrice = totalPrice;
         this.date = date;
 
     }
 
+    public Customer getCustomer() {
+        return customer;
+    }
 
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
+    }
 
+    public Store getStore() {
+        return store;
+    }
 
-// 7. Add constructors:
-//    - A no-argument constructor.
-//    - A parameterized constructor that accepts Customer, Store, totalPrice, and date as parameters.
+    public void setStore(Store store) {
+        this.store = store;
+    }
+
+    public Double getTotalPrice() {
+        return totalPrice;
+    }
+
+    public void setTotalPrice(Double totalPrice) {
+        this.totalPrice = totalPrice;
+    }
+
+    public LocalDateTime getDate() {
+        return date;
+    }
+
+    public void setDate(LocalDateTime date) {
+        this.date = date;
+    }
+
+    public List<OrderItem> getOrderItems() {
+        return orderItems;
+    }
+
+    public void setOrderItems(List<OrderItem> orderItems) {
+        this.orderItems = orderItems;
+    }
+
+    private Double totalPrice;
+
+    private LocalDateTime date;
 
 
 // 9. Add Getters and Setters:
 //    - Add getter and setter methods for all fields (id, customer, store, totalPrice, date, orderItems).
-  
+
 }

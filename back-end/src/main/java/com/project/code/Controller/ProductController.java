@@ -1,34 +1,73 @@
 package com.project.code.Controller;
 
+import com.project.code.Model.Product;
+import com.project.code.Repo.InventoryRepository;
+import com.project.code.Repo.ProductRepository;
+import com.project.code.Service.ServiceClass;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+
+@RestController
+@RequestMapping("/product")
 public class ProductController {
-// 1. Set Up the Controller Class:
-//    - Annotate the class with `@RestController` to designate it as a REST controller for handling HTTP requests.
-//    - Map the class to the `/product` URL using `@RequestMapping("/product")`.
+
+    @Autowired
+    ProductRepository productRepository;
+    @Autowired
+    ServiceClass serviceClass;
+    @Autowired
+    InventoryRepository inventoryRepository;
 
 
-// 2. Autowired Dependencies:
-//    - Inject the following dependencies via `@Autowired`:
-//        - `ProductRepository` for CRUD operations on products.
-//        - `ServiceClass` for product validation and business logic.
-//        - `InventoryRepository` for managing the inventory linked to products.
+    @PutMapping("/save")
+    public Map<String, String> addProduct(
+            @PathVariable Product product
+    ) {
+        try {
+            Map<String, String> response = new HashMap<>();
+
+            Boolean isExist = serviceClass.validateProductId(product.getId());
+            if (isExist) {
+                response.put("Message", "Product exists");
+            } else {
+
+                productRepository.save(product);
+                response.put("Message", "Product added");
+            }
+
+            return response;
 
 
-// 3. Define the `addProduct` Method:
-//    - Annotate with `@PostMapping` to handle POST requests for adding a new product.
-//    - Accept `Product` object in the request body.
-//    - Validate product existence using `validateProduct()` in `ServiceClass`.
-//    - Save the valid product using `save()` method of `ProductRepository`.
-//    - Catch exceptions (e.g., `DataIntegrityViolationException`) and return appropriate error message.
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
 
 
-// 4. Define the `getProductbyId` Method:
-//    - Annotate with `@GetMapping("/product/{id}")` to handle GET requests for retrieving a product by ID.
-//    - Accept product ID via `@PathVariable`.
-//    - Use `findById(id)` method from `ProductRepository` to fetch the product.
-//    - Return the product in a `Map<String, Object>` with key `products`.
+    }
+
+    @GetMapping("/product/{id}")
+    public Map<String, Object> getProductById(
+            @PathVariable Long id
+    ) {
+        Map<String, Object> response = new HashMap<>();
+        Optional<Product> product = productRepository.findById(id);
+
+        response.put("products", product.orElse(null));
+
+        return response;
 
 
- // 5. Define the `updateProduct` Method:
+    }
+    @PutMapping("/product")
+
+
+
+    // 5. Define the `updateProduct` Method:
 //    - Annotate with `@PutMapping` to handle PUT requests for updating an existing product.
 //    - Accept updated `Product` object in the request body.
 //    - Use `save()` method from `ProductRepository` to update the product.
@@ -42,7 +81,7 @@ public class ProductController {
 //    - Return filtered products in a `Map<String, Object>` with key `products`.
 
 
- // 7. Define the `listProduct` Method:
+    // 7. Define the `listProduct` Method:
 //    - Annotate with `@GetMapping` to handle GET requests to fetch all products.
 //    - Fetch all products using `findAll()` method from `ProductRepository`.
 //    - Return all products in a `Map<String, Object>` with key `products`.
@@ -62,12 +101,10 @@ public class ProductController {
 //    - Return a success message with key `message` indicating product deletion.
 
 
- // 10. Define the `searchProduct` Method:
+    // 10. Define the `searchProduct` Method:
 //    - Annotate with `@GetMapping("/searchProduct/{name}")` to search for products by `name`.
 //    - Use `findProductBySubName()` method from `ProductRepository` to search products by name.
 //    - Return search results in a `Map<String, Object>` with key `products`.
 
 
-  
-    
 }
